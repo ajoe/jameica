@@ -26,26 +26,21 @@ public class StyleFactoryDefaultImpl implements StyleFactory
 {
 
   /**
-   * @see de.willuhn.jameica.gui.style.StyleFactory#createButton(org.eclipse.swt.widgets.Composite)
+   * Faerbt einen nativen Button theme-gerecht. Im Light Mode erst nach
+   * der Realisierung (wie GUI.refreshWidgets): Unmittelbar nach der
+   * Erzeugung erzeugt ein expliziter Hintergrund auf nativen macOS-
+   * Buttons eine schwarze Umrandung, die native Systemfarbe (242)
+   * eine hellgraue.
    */
-  public Button createButton(Composite parent)
+  private static void colorButton(final Button b)
   {
-    Button button = new Button(parent,SWT.PUSH);
-    button.setFont(Font.DEFAULT.getSWTFont());
     if (de.willuhn.jameica.gui.util.ThemeManager.isDarkMode())
     {
-      button.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-      button.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+      b.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+      b.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
     }
     else
     {
-      // Im Light Mode erst nach der Realisierung explizit weiss/schwarz
-      // setzen (wie GUI.refreshWidgets): Unmittelbar nach der Erzeugung
-      // erzeugt ein expliziter Hintergrund auf nativen macOS-Buttons
-      // eine schwarze Umrandung, die native Systemfarbe (242) eine
-      // hellgraue. Auf einem bereits realisierten Button greift die
-      // explizite Farbe dagegen sauber.
-      final Button b = button;
       de.willuhn.jameica.gui.GUI.getDisplay().asyncExec(new Runnable()
       {
         public void run()
@@ -57,6 +52,41 @@ public class StyleFactoryDefaultImpl implements StyleFactory
         }
       });
     }
+  }
+
+  /**
+   * Faerbt Eingabefelder (Text, TextArea, Combo) erst nach der
+   * Realisierung explizit ein - wie bei Buttons. Sofortiges Setzen
+   * nach der Erzeugung erzeugt auf nativen macOS-Controls eine
+   * graue/schwarze Umrandung und greift auf veralteten
+   * Theme-Cache-Werten.
+   */
+  private static void colorInput(final org.eclipse.swt.widgets.Control c)
+  {
+    de.willuhn.jameica.gui.GUI.getDisplay().asyncExec(new Runnable()
+    {
+      public void run()
+      {
+        if (c.isDisposed())
+          return;
+        org.eclipse.swt.graphics.RGB bg = de.willuhn.jameica.gui.util.ThemeManager.isDarkMode()
+            ? new org.eclipse.swt.graphics.RGB(45, 45, 45) : new org.eclipse.swt.graphics.RGB(255, 255, 255);
+        org.eclipse.swt.graphics.RGB fg = de.willuhn.jameica.gui.util.ThemeManager.isDarkMode()
+            ? new org.eclipse.swt.graphics.RGB(235, 235, 235) : new org.eclipse.swt.graphics.RGB(0, 0, 0);
+        c.setBackground(new org.eclipse.swt.graphics.Color(de.willuhn.jameica.gui.GUI.getDisplay(), bg));
+        c.setForeground(new org.eclipse.swt.graphics.Color(de.willuhn.jameica.gui.GUI.getDisplay(), fg));
+      }
+    });
+  }
+
+  /**
+   * @see de.willuhn.jameica.gui.style.StyleFactory#createButton(org.eclipse.swt.widgets.Composite)
+   */
+  public Button createButton(Composite parent)
+  {
+    Button button = new Button(parent,SWT.PUSH);
+    button.setFont(Font.DEFAULT.getSWTFont());
+    colorButton(button);
     return button;
   }
   
@@ -67,11 +97,7 @@ public class StyleFactoryDefaultImpl implements StyleFactory
   {
     Button check = new Button(parent,SWT.CHECK);
     check.setFont(Font.DEFAULT.getSWTFont());
-    if (de.willuhn.jameica.gui.util.ThemeManager.isDarkMode())
-    {
-      check.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-      check.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
-    }
+    colorButton(check);
     return check;
   }
 
@@ -82,6 +108,7 @@ public class StyleFactoryDefaultImpl implements StyleFactory
   {
     Text text = new Text(parent,SWT.BORDER | SWT.SINGLE);
     text.setFont(Font.DEFAULT.getSWTFont());
+    colorInput(text);
     return text;
   }
   
@@ -92,6 +119,7 @@ public class StyleFactoryDefaultImpl implements StyleFactory
   {
     Text text = new Text(parent,SWT.BORDER | style);
     text.setFont(Font.DEFAULT.getSWTFont());
+    colorInput(text);
     return text;
   }
 
@@ -102,6 +130,7 @@ public class StyleFactoryDefaultImpl implements StyleFactory
   {
     Text text = new Text(parent,SWT.BORDER | SWT.MULTI | SWT.WRAP | SWT.V_SCROLL);
     text.setFont(Font.DEFAULT.getSWTFont());
+    colorInput(text);
     return text;
   }
 
@@ -112,6 +141,7 @@ public class StyleFactoryDefaultImpl implements StyleFactory
   {
     Combo combo = new Combo(parent,SWT.BORDER | style);
     combo.setFont(Font.DEFAULT.getSWTFont());
+    colorInput(combo);
     return combo;
   }
 

@@ -997,24 +997,23 @@ public class GUI implements ApplicationController
         // Buttons immer zurücksetzen: native macOS-Buttons melden oft
         // eine Helligkeit, die nicht zum Theme passt (oder gar keine),
         // behalten sonst aber das alte Aussehen.
-        if (control instanceof org.eclipse.swt.widgets.Button)
+        if (control instanceof org.eclipse.swt.widgets.Button
+            || control instanceof org.eclipse.swt.widgets.Text
+            || control instanceof org.eclipse.swt.widgets.Combo)
         {
-          // Buttons: nur im Dark Mode explizit einfärben. Im Light Mode
-          // auf die Systemfarbe zurücksetzen, damit die native
-          // Darstellung greift (expliziter Hintergrund erzeugt auf
-          // macOS eine schwarze Umrandung).
+          // Buttons, Text- und Combo-Felder: immer explizit nach
+          // Theme faerben (eigene Color-Objekte, unabhaengig vom
+          // Color.BACKGROUND-Zustand). Die StyleFactory kann beim
+          // Rebind noch mit stale Theme-Cache falsche Farben gesetzt
+          // haben, und die SWT-Systemfarbe ist auf macOS nach einem
+          // Wechsel stale.
           if (dark)
           {
-            control.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-            control.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+            control.setBackground(new org.eclipse.swt.graphics.Color(org.eclipse.swt.widgets.Display.getDefault(), new org.eclipse.swt.graphics.RGB(45, 45, 45)));
+            control.setForeground(new org.eclipse.swt.graphics.Color(org.eclipse.swt.widgets.Display.getDefault(), new org.eclipse.swt.graphics.RGB(235, 235, 235)));
           }
           else
           {
-            // Light Mode: explizit weiss/schwarz setzen (eigene
-            // Color-Objekte, unabhaengig vom Color.BACKGROUND-Zustand).
-            // Die StyleFactory kann beim Rebind noch mit stale
-            // Dark-Cache dunkle Farben gesetzt haben, und die
-            // SWT-Systemfarbe ist auf macOS nach einem Wechsel stale.
             control.setBackground(new org.eclipse.swt.graphics.Color(org.eclipse.swt.widgets.Display.getDefault(), new org.eclipse.swt.graphics.RGB(255, 255, 255)));
             control.setForeground(new org.eclipse.swt.graphics.Color(org.eclipse.swt.widgets.Display.getDefault(), new org.eclipse.swt.graphics.RGB(0, 0, 0)));
           }
