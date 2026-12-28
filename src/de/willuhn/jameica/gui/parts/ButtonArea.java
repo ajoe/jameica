@@ -20,6 +20,7 @@ import org.eclipse.swt.widgets.Composite;
 
 import de.willuhn.jameica.gui.Action;
 import de.willuhn.jameica.gui.Part;
+import de.willuhn.jameica.gui.util.Color;
 
 /**
  * Diese Klasse erzeugt standardisierte Bereiche fuer Buttons.
@@ -44,6 +45,11 @@ public class ButtonArea implements Part
     layout.numColumns = buttons.size();
 
     Composite comp = new Composite(parent, SWT.NONE);
+    // Expliziter Theme-Hintergrund: Ohne ihn zeigt das Composite
+    // auf macOS die Systemfarbe (242) statt des Theme-Hintergrunds,
+    // was als grauer Rand um die Buttons sichtbar wird.
+    comp.setBackground(Color.BACKGROUND.getSWTColor());
+    comp.setForeground(Color.FOREGROUND.getSWTColor());
     comp.setLayout(layout);
     comp.setLayoutData(new GridData(this.alignment));
     
