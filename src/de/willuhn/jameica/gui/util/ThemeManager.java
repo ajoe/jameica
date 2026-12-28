@@ -37,7 +37,7 @@ public class ThemeManager
     if (isMacOS())
       {
       long now = System.currentTimeMillis();
-      if (macDark == null || now - lastMacCheck >= 1000)
+      if (macDark == null || now - lastMacCheck >= 100)
         {
         lastMacCheck = now;
         macDark = detectMacDarkMode();
@@ -100,10 +100,76 @@ public class ThemeManager
   /**
    * @return true wenn Dark Mode aktiv ist (live vom System abgefragt).
    */
+  /**
+   * Faerbt ein Control erst nach der Realisierung explizit nach dem
+   * aktuellen Theme (hell: weiss/schwarz, dunkel: 45/235). Das
+   * vermeidet die nativen macOS-Quirks bei sofortigem Setzen
+   * (schwarze/graue Umrandung) und stale SWT-Systemfarben nach
+   * einem Laufzeitwechsel. Fuer alle direkt erzeugten SWT-Controls,
+   * die nicht ueber die StyleFactory laufen.
+   * @param c das zu faerbende Control.
+   */
+  public static void applyThemeColor(final org.eclipse.swt.widgets.Control c)
+  {
+    if (c == null)
+      return;
+    Display display = GUI.getDisplay();
+    if (display == null || display.isDisposed())
+      return;
+    display.asyncExec(new Runnable()
+    {
+      public void run()
+      {
+        if (c.isDisposed())
+          return;
+        boolean dark = isDarkMode();
+        c.setBackground(new org.eclipse.swt.graphics.Color(GUI.getDisplay(), dark ? new org.eclipse.swt.graphics.RGB(45, 45, 45) : new org.eclipse.swt.graphics.RGB(255, 255, 255)));
+        c.setForeground(new org.eclipse.swt.graphics.Color(GUI.getDisplay(), dark ? new org.eclipse.swt.graphics.RGB(235, 235, 235) : new org.eclipse.swt.graphics.RGB(0, 0, 0)));
+      }
+    });
+  }
+
+  /**
+   * Setzt nur die Vordergrundfarbe (deferred). Fuer Labels: Ein
+   * expliziter Hintergrund erzeugt auf macOS eine schwarze
+   * Umrandung der Labels; der Hintergrund wird vom Eltern-Composite
+   * geerbt.
+   * @param c das zu faerbende Control.
+   */
+  public static void applyThemeForeground(final org.eclipse.swt.widgets.Control c)
+  {
+    if (c == null)
+      return;
+    Display display = GUI.getDisplay();
+    if (display == null || display.isDisposed())
+      return;
+    display.asyncExec(new Runnable()
+    {
+      public void run()
+      {
+        if (c.isDisposed())
+          return;
+        c.setForeground(new org.eclipse.swt.graphics.Color(GUI.getDisplay(), isDarkMode() ? new RGB(235, 235, 235) : new RGB(0, 0, 0)));
+      }
+    });
+  }
+
   public static boolean isDarkMode()
   {
     initialize();
     return darkMode;
+  }
+
+  /** Explizite Hintergrundfarbe des aktuellen Themes (neues Color-Objekt). */
+  public static org.eclipse.swt.graphics.Color themeBackground()
+  {
+    return new org.eclipse.swt.graphics.Color(GUI.getDisplay(), isDarkMode() ? new RGB(45, 45, 45) : new RGB(255, 255, 255));
+  }
+
+  /** Explizite Vordergrundfarbe des aktuellen Themes (neues Color-Objekt). */
+  public static org.eclipse.swt.graphics.Color themeForeground()
+  {
+    return new org.eclipse.swt.graphics.Color(GUI.getDisplay(), isDarkMode() ? new RGB(235, 235, 235) : new RGB(0, 0, 0));
   }
   
   /**

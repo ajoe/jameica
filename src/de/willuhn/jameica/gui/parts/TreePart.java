@@ -230,6 +230,7 @@ public class TreePart extends AbstractTablePart
     // Tree erzeugen
     this.tree = new org.eclipse.swt.widgets.Tree(parent, SWT.BORDER | SWT.FULL_SELECTION | (this.multi ? SWT.MULTI : SWT.SINGLE) | (this.checkable ? SWT.CHECK : SWT.NONE));
     this.tree.setFont(Font.DEFAULT.getSWTFont());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(this.tree);
     final GridData gridData = new GridData(GridData.FILL_BOTH);
     this.tree.setLayoutData(gridData);
     

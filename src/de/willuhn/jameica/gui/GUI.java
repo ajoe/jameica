@@ -1024,8 +1024,8 @@ public class GUI implements ApplicationController
             // zurueckgesetzt, damit die App einheitlich weiss/dunkel ist.
             || (bg.red == bg.green && bg.green == bg.blue))
         {
-          control.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-          control.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+          control.setBackground(new org.eclipse.swt.graphics.Color(org.eclipse.swt.widgets.Display.getDefault(), dark ? new org.eclipse.swt.graphics.RGB(45, 45, 45) : new org.eclipse.swt.graphics.RGB(255, 255, 255)));
+          control.setForeground(new org.eclipse.swt.graphics.Color(org.eclipse.swt.widgets.Display.getDefault(), dark ? new org.eclipse.swt.graphics.RGB(235, 235, 235) : new org.eclipse.swt.graphics.RGB(0, 0, 0)));
         }
       }
       catch (Exception e)
@@ -1126,8 +1126,35 @@ public class GUI implements ApplicationController
                 if (de.willuhn.jameica.gui.util.ThemeManager.isDarkMode() != pendingDark)
                   return;
                 refreshWidgets(shell);
+                // Ansicht erneut binden: Beim ersten Rebind kann der
+                // macOS-Theme-Cache noch veraltet sein (zB dunkel
+                // gemalte Kalender-Zellen / Felder), die
+                // refreshWidgets allein nicht neu zeichnet.
+                if (currentView != null)
+                {
+                  skipHistory = true;
+                  startView(currentView.getClass(), currentView.getCurrentObject());
+                  refreshWidgets(shell);
+                }
                 if (help != null) help.refreshTheme();
                 if (navi != null) navi.refreshTheme();
+                // Zweiter, spaeterer Rebind als Sicherheitsnetz, falls
+                // der erste Nachlauf noch mit veraltetem Cache lief.
+                display.timerExec(1500, new Runnable() {
+                  public void run()
+                  {
+                    if (shell.isDisposed())
+                      return;
+                    if (de.willuhn.jameica.gui.util.ThemeManager.isDarkMode() != pendingDark)
+                      return;
+                    if (currentView != null)
+                    {
+                      skipHistory = true;
+                      startView(currentView.getClass(), currentView.getCurrentObject());
+                      refreshWidgets(shell);
+                    }
+                  }
+                });
               }
             });
           }

@@ -8,6 +8,7 @@
  *
  **********************************************************************/
 package de.willuhn.jameica.gui.input;
+import de.willuhn.jameica.gui.util.ThemeManager;
 
 import java.rmi.RemoteException;
 import java.util.HashMap;
@@ -128,6 +129,7 @@ public class RadioInput extends AbstractInput
 			return button;
 		
     button = new Button(getParent(), SWT.RADIO);
+    ThemeManager.applyThemeColor(button);
 
     Object tooltip = this.getData(DATAKEY_TOOLTIP);
     if (tooltip != null)

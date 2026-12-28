@@ -41,7 +41,7 @@ public class ButtonArea
     layout.numColumns = numButtons;
 
     buttonArea = new Composite(parent, SWT.NONE);
-    buttonArea.setBackground(Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(buttonArea);
     buttonArea.setLayout(layout);
     buttonArea.setLayoutData(new GridData(GridData.HORIZONTAL_ALIGN_END));
   }

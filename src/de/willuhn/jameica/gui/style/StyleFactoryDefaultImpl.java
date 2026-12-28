@@ -32,26 +32,9 @@ public class StyleFactoryDefaultImpl implements StyleFactory
    * Buttons eine schwarze Umrandung, die native Systemfarbe (242)
    * eine hellgraue.
    */
-  private static void colorButton(final Button b)
+  private static void colorButton(Button b)
   {
-    if (de.willuhn.jameica.gui.util.ThemeManager.isDarkMode())
-    {
-      b.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-      b.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
-    }
-    else
-    {
-      de.willuhn.jameica.gui.GUI.getDisplay().asyncExec(new Runnable()
-      {
-        public void run()
-        {
-          if (b.isDisposed() || de.willuhn.jameica.gui.util.ThemeManager.isDarkMode())
-            return;
-          b.setBackground(new org.eclipse.swt.graphics.Color(de.willuhn.jameica.gui.GUI.getDisplay(), new org.eclipse.swt.graphics.RGB(255, 255, 255)));
-          b.setForeground(new org.eclipse.swt.graphics.Color(de.willuhn.jameica.gui.GUI.getDisplay(), new org.eclipse.swt.graphics.RGB(0, 0, 0)));
-        }
-      });
-    }
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(b);
   }
 
   /**
@@ -61,22 +44,9 @@ public class StyleFactoryDefaultImpl implements StyleFactory
    * graue/schwarze Umrandung und greift auf veralteten
    * Theme-Cache-Werten.
    */
-  private static void colorInput(final org.eclipse.swt.widgets.Control c)
+  private static void colorInput(org.eclipse.swt.widgets.Control c)
   {
-    de.willuhn.jameica.gui.GUI.getDisplay().asyncExec(new Runnable()
-    {
-      public void run()
-      {
-        if (c.isDisposed())
-          return;
-        org.eclipse.swt.graphics.RGB bg = de.willuhn.jameica.gui.util.ThemeManager.isDarkMode()
-            ? new org.eclipse.swt.graphics.RGB(45, 45, 45) : new org.eclipse.swt.graphics.RGB(255, 255, 255);
-        org.eclipse.swt.graphics.RGB fg = de.willuhn.jameica.gui.util.ThemeManager.isDarkMode()
-            ? new org.eclipse.swt.graphics.RGB(235, 235, 235) : new org.eclipse.swt.graphics.RGB(0, 0, 0);
-        c.setBackground(new org.eclipse.swt.graphics.Color(de.willuhn.jameica.gui.GUI.getDisplay(), bg));
-        c.setForeground(new org.eclipse.swt.graphics.Color(de.willuhn.jameica.gui.GUI.getDisplay(), fg));
-      }
-    });
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(c);
   }
 
   /**
@@ -151,8 +121,7 @@ public class StyleFactoryDefaultImpl implements StyleFactory
   public Table createTable(Composite parent, int style)
   {
     Table t = new Table(parent, SWT.BORDER | style);
-    t.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-    t.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(t);
     t.setFont(Font.DEFAULT.getSWTFont());
     return t;
   }
@@ -171,6 +140,7 @@ public class StyleFactoryDefaultImpl implements StyleFactory
   {
     Label label = new Label(parent,style);
     label.setFont(Font.DEFAULT.getSWTFont());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeForeground(label);
     return label;
   }
 

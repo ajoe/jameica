@@ -146,14 +146,14 @@ public class TitlePart implements Part
     myParent.setLayoutData(new GridData(GridData.FILL_BOTH));
     // Explizit setzen, da SWT-Systemfarben auf macOS nach einem
     // Theme-Wechsel stale sein koennen.
-    myParent.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(myParent);
     //
     ///////////////////////////////
     
     ///////////////////////////////
     // Titelleiste
     Composite head = new Composite(myParent,SWT.NONE);
-    head.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(head);
     head.setLayout(SWTUtil.createGrid(2,false));
     {
       GridData gd = new GridData(GridData.FILL_HORIZONTAL);

@@ -83,8 +83,7 @@ public class ExpandPart implements Part
   public void paint(Composite parent) throws RemoteException
   {
     ExpandBar bar = new ExpandBar(parent, SWT.V_SCROLL);
-    bar.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-    bar.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(bar);
     bar.setSpacing(5);
     bar.setLayoutData(new GridData(GridData.FILL_BOTH));
     
@@ -95,7 +94,7 @@ public class ExpandPart implements Part
       try
       {
         final Composite composite = new Composite(bar, SWT.NONE);
-        composite.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+        de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(composite);
         GridLayout layout = new GridLayout();
         layout.marginLeft = 10;
         layout.marginTop = layout.marginRight = layout.marginBottom = 0;

@@ -309,7 +309,7 @@ public class SearchInput extends AbstractInput
         if (s != null && s.equals(search))
         {
           text.setText("");
-          text.setForeground(Color.FOREGROUND.getSWTColor());
+          text.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
         }
       }
     };
@@ -467,7 +467,7 @@ public class SearchInput extends AbstractInput
       text.setEditable(enabled);
 
       if (enabled)
-        text.setForeground(Color.FOREGROUND.getSWTColor());
+        text.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
       else
         text.setForeground(Color.COMMENT.getSWTColor());
     }
@@ -489,7 +489,7 @@ public class SearchInput extends AbstractInput
         this.text.setText(s == null ? "" : s);
         
         if (s != null && !s.equals(this.search))
-          text.setForeground(Color.FOREGROUND.getSWTColor());
+          text.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
 
         if (this.listeners.size() > 0)
         {

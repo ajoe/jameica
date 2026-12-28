@@ -188,7 +188,7 @@ public class ScriptingSettingsView implements Extension
           item.setText(f.getAbsolutePath() + " (" + i18n.tr("Datei nicht lesbar") + ")");
         }
         else
-          item.setForeground(Color.FOREGROUND.getSWTColor());
+          item.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
       }
     });
     

@@ -105,7 +105,7 @@ public class PanelButton implements Part
     gd.widthHint  = this.width;
     gd.heightHint = this.height;
     this.canvas = new Canvas(parent,SWT.NONE);
-    this.canvas.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(this.canvas);
     this.canvas.setLayoutData(gd);
 
     if (this.tooltip != null)
@@ -220,7 +220,7 @@ public class PanelButton implements Part
     Rectangle size = image.getBounds();
 
     // Einmal mit weiss dahinter malen, weil das Bild Transparenz besitzt
-    gc.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+    gc.setBackground(de.willuhn.jameica.gui.util.ThemeManager.themeBackground());
     gc.fillRectangle(0,0,this.width,this.height);
     gc.drawImage(image,0,0,size.width,size.height,0,0,this.width,this.height);
   }

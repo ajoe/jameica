@@ -103,7 +103,7 @@ public class ProgressBar implements ProgressMonitor, Part
 					else if (status == STATUS_ERROR || status == STATUS_CANCEL)
 						barLabel.setForeground(Color.ERROR.getSWTColor());
 					else
-						barLabel.setForeground(Color.FOREGROUND.getSWTColor());
+						barLabel.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
           
           // Einige User berichteten, dass der Text nicht rechtzeitig
           // aktualisiert wird.

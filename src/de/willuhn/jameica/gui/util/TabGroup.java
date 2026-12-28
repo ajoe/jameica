@@ -75,7 +75,7 @@ public class TabGroup extends Container
     }
 
     this.composite = new Composite(parent,SWT.NONE);
-    this.composite.setBackground(Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(this.composite);
     this.composite.setFont(Font.H2.getSWTFont());
     GridLayout layout = new GridLayout(cols, false);
     this.composite.setLayout(layout);

@@ -8,6 +8,7 @@
  *
  **********************************************************************/
 package de.willuhn.jameica.gui.parts;
+import de.willuhn.jameica.gui.util.ThemeManager;
 
 import java.lang.reflect.Array;
 import java.rmi.RemoteException;
@@ -458,6 +459,10 @@ public class TablePart extends AbstractTablePart
     }
     
     final TableItem item = new TableItem(table, SWT.NONE,index);
+    // Explizite Theme-Schriftfarbe, damit Items nicht die (nach einem
+    // Theme-Wechsel stale) native Systemfarbe der Tabelle erben.
+    // Der TableFormatter kann sie danach noch ueberschreiben.
+    item.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
     if (this.checkable) item.setChecked(checked);
 
     // hihi, wenn es sich um ein DBObject handelt, haengen wir einen
@@ -538,8 +543,7 @@ public class TablePart extends AbstractTablePart
       comp.dispose();
 
     comp = new Composite(parent,SWT.NONE);
-    comp.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-    comp.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
     GridData gridData = new GridData(GridData.FILL_VERTICAL | GridData.FILL_HORIZONTAL);
     comp.setLayoutData(gridData);
 
@@ -1441,6 +1445,7 @@ public class TablePart extends AbstractTablePart
       {
         sort = l.get(i);
         final TableItem item = new TableItem(table,SWT.NONE,i);
+        item.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
         item.setData(sort.data);
         item.setText(textTable.get(sort.data));
         if (tableFormatter != null)
@@ -1503,6 +1508,7 @@ public class TablePart extends AbstractTablePart
   protected Control getEditorControl(int row, TableItem item, final String oldValue)
   {
     Text newText = new Text(table, SWT.NONE);
+    ThemeManager.applyThemeColor(newText);
     newText.setText(oldValue);
     newText.selectAll();
     newText.setFocus();

@@ -9,6 +9,7 @@
  **********************************************************************/
 
 package de.willuhn.jameica.system;
+import de.willuhn.jameica.gui.util.ThemeManager;
 
 import java.io.File;
 import java.io.InputStream;
@@ -114,6 +115,7 @@ public class WorkdirChooser
       label.setLayoutData(new GridData(GridData.BEGINNING));
 
       this.dir = new Combo(this.shell,SWT.DROP_DOWN);
+      ThemeManager.applyThemeColor(this.dir);
       List<String> history = BootstrapSettings.getHistory();
       this.dir.setItems(history.toArray(new String[history.size()]));
       this.dir.setText(suggest);
@@ -131,6 +133,7 @@ public class WorkdirChooser
       dialog.setFilterPath(suggest);
 
       final Button button = new Button(this.shell,SWT.PUSH);
+      ThemeManager.applyThemeColor(button);
       button.setImage(getImage("folder.png"));
       button.setLayoutData(new GridData(GridData.END));
       button.addSelectionListener(new SelectionAdapter() {
@@ -168,6 +171,7 @@ public class WorkdirChooser
       GridData gd = new GridData(GridData.FILL_HORIZONTAL);
       gd.horizontalSpan = 2;
       this.check = new Button(this.shell,SWT.CHECK);
+      ThemeManager.applyThemeColor(this.check);
       this.check.setText("Künftig immer diesen Ordner verwenden");
       this.check.setLayoutData(gd);
     }
@@ -184,6 +188,7 @@ public class WorkdirChooser
       comp.setLayout(gl);
 
       apply = new Button(comp,SWT.PUSH);
+      ThemeManager.applyThemeColor(apply);
       apply.setEnabled(false);
       apply.setLayoutData(new GridData(GridData.HORIZONTAL_ALIGN_END));
       apply.setImage(getImage("ok.png"));
@@ -197,6 +202,7 @@ public class WorkdirChooser
       this.shell.setDefaultButton(apply);
       
       Button cancel = new Button(comp,SWT.PUSH);
+      ThemeManager.applyThemeColor(cancel);
       cancel.setLayoutData(new GridData(GridData.HORIZONTAL_ALIGN_END));
       cancel.setImage(getImage("process-stop.png"));
       cancel.setText("Abbrechen");

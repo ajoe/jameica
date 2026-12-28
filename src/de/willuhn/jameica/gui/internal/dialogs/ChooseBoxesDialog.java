@@ -122,7 +122,7 @@ public class ChooseBoxesDialog extends AbstractDialog
         }
         else
         {
-          item.setForeground(Color.FOREGROUND.getSWTColor());
+          item.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
         }
       }
     });

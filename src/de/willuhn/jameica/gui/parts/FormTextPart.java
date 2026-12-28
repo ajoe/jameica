@@ -141,9 +141,9 @@ public class FormTextPart implements Part {
     if (text == null || text.isDisposed())
       return;
     HyperlinkSettings hs = new HyperlinkSettings(GUI.getDisplay());
-    hs.setBackground(Color.BACKGROUND.getSWTColor());
+    hs.setBackground(de.willuhn.jameica.gui.util.ThemeManager.themeBackground());
     hs.setForeground(Color.LINK.getSWTColor());
-    hs.setActiveBackground(Color.BACKGROUND.getSWTColor());
+    hs.setActiveBackground(de.willuhn.jameica.gui.util.ThemeManager.themeBackground());
     hs.setActiveForeground(Color.LINK_ACTIVE.getSWTColor());
     text.setHyperlinkSettings(hs);
   }
@@ -156,10 +156,9 @@ public class FormTextPart implements Part {
     text.setColor("header",Color.COMMENT.getSWTColor());
     text.setColor("error",Color.ERROR.getSWTColor());
     text.setColor("success",Color.SUCCESS.getSWTColor());
-    text.setBackground(Color.BACKGROUND.getSWTColor());
-    text.setForeground(Color.FOREGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(text);
     if (container != null && !container.isDisposed())
-      container.setBackground(Color.BACKGROUND.getSWTColor());
+      de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(container);
   }
 
   /**

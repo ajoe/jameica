@@ -137,8 +137,7 @@ public class Navigation implements Part
     
     // Tree erzeugen
     this.mainTree = new Tree(comp, SWT.NONE);
-    this.mainTree.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-    this.mainTree.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(this.mainTree);
     this.mainTree.setLayoutData(new GridData(GridData.FILL_BOTH));
     
     // Listener fuer alle Events
@@ -652,8 +651,7 @@ public class Navigation implements Part
   {
     if (this.mainTree != null && !this.mainTree.isDisposed())
     {
-      this.mainTree.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-      this.mainTree.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+      de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(this.mainTree);
     }
     for (TreeItem ti : this.itemLookup.values())
     {
@@ -665,7 +663,7 @@ public class Navigation implements Part
       {
         try { enabled = ((NavigationItem) data).isEnabled(); } catch (Exception e) { enabled = true; }
       }
-      ti.setForeground(enabled ? Color.FOREGROUND.getSWTColor() : Color.COMMENT.getSWTColor());
+      ti.setForeground(enabled ? de.willuhn.jameica.gui.util.ThemeManager.themeForeground() : Color.COMMENT.getSWTColor());
     }
   }
 
@@ -694,7 +692,7 @@ public class Navigation implements Part
       return;
     
     ti.setGrayed(!item.isEnabled());
-    ti.setForeground(item.isEnabled() ? Color.FOREGROUND.getSWTColor() : Color.COMMENT.getSWTColor());
+    ti.setForeground(item.isEnabled() ? de.willuhn.jameica.gui.util.ThemeManager.themeForeground() : Color.COMMENT.getSWTColor());
     ti.setText(item.getName());
     ti.setData(KEY_NAVIGATION,item);
   }

@@ -9,6 +9,7 @@
  **********************************************************************/
 
 package de.willuhn.jameica.gui;
+import de.willuhn.jameica.gui.util.ThemeManager;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -79,6 +80,7 @@ public class Sleak
       }
     });
     text = new Text(shell, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL);
+    ThemeManager.applyThemeColor(text);
     canvas = new Canvas(shell, SWT.BORDER);
     canvas.addListener(SWT.Paint, new Listener() {
       public void handleEvent(Event event)
@@ -87,6 +89,7 @@ public class Sleak
       }
     });
     check = new Button(shell, SWT.CHECK);
+    ThemeManager.applyThemeColor(check);
     check.setText("Stack");
     check.addListener(SWT.Selection, new Listener() {
       public void handleEvent(Event e)
@@ -95,6 +98,7 @@ public class Sleak
       }
     });
     start = new Button(shell, SWT.PUSH);
+    ThemeManager.applyThemeColor(start);
     start.setText("Snap");
     start.addListener(SWT.Selection, new Listener() {
       public void handleEvent(Event event)
@@ -103,6 +107,7 @@ public class Sleak
       }
     });
     stop = new Button(shell, SWT.PUSH);
+    ThemeManager.applyThemeColor(stop);
     stop.setText("Diff");
     stop.addListener(SWT.Selection, new Listener() {
       public void handleEvent(Event event)

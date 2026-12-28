@@ -90,8 +90,7 @@ public class View implements Part
     if (!Customizing.SETTINGS.getBoolean("application.view.hidelogo",true))
     {
       Composite comp = new Composite(view,SWT.NONE);
-      comp.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-      comp.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+      de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
       comp.setLayout(SWTUtil.createGrid(1,false));
       comp.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
       this.logoPart = new LogoPart();
@@ -101,8 +100,7 @@ public class View implements Part
     if (!Customizing.SETTINGS.getBoolean("application.view.hidepanel",false))
     {
       Composite comp = new Composite(view,SWT.NONE);
-      comp.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-      comp.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+      de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
       comp.setLayout(SWTUtil.createGrid(1,false));
       comp.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
       this.titlePart = new TitlePart(title,false);
@@ -112,8 +110,7 @@ public class View implements Part
     ////////////////////////////////////////////////////////////////////////////
     //
 	  Composite comp = new Composite(view,SWT.NONE);
-	  comp.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-	  comp.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+	  de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
 	  comp.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
     final GridLayout l = new GridLayout(2,false);
     l.marginLeft = 3;
@@ -142,8 +139,7 @@ public class View implements Part
       try
       {
         Composite comp2 = new Composite(comp,SWT.NONE);
-        comp2.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
-        comp2.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+        de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp2);
         GridData gd = new GridData(GridData.HORIZONTAL_ALIGN_END);
         gd.widthHint = 300;
         comp2.setLayoutData(gd);
@@ -217,7 +213,7 @@ public class View implements Part
 		// Hintergrund explizit setzen: SWT meldet auf macOS die
 		// Systemfarbe nach einem Theme-Wechsel nicht immer aktualisiert.
 		// Color.BACKGROUND liefert dagegen das synthetische Hell/Dunkel.
-		org.eclipse.swt.graphics.Color bg = de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor();
+		org.eclipse.swt.graphics.Color bg = de.willuhn.jameica.gui.util.ThemeManager.themeBackground();
 		content.setBackground(bg);
 		if (view != null && !view.isDisposed())
 		  view.setBackground(bg);

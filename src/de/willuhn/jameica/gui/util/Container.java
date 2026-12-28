@@ -157,7 +157,7 @@ public abstract class Container
     final GridData labelGrid = new GridData(GridData.FILL_HORIZONTAL);
     labelGrid.horizontalSpan = 2;
     final Composite comp = new Composite(getComposite(),SWT.NONE);
-    comp.setBackground(Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
     GridLayout gl = new GridLayout(2,false);
     gl.marginHeight = 0;
     gl.marginWidth = 0;
@@ -216,7 +216,7 @@ public abstract class Container
       final GridData grid = new GridData(isFullSize() ? GridData.FILL_BOTH : GridData.FILL_HORIZONTAL);
       grid.horizontalSpan = 2;
       final Composite comp = new Composite(getComposite(),SWT.NONE);
-    comp.setBackground(Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
       comp.setLayoutData(grid);
 
       GridLayout layout = new GridLayout(1,true);
@@ -243,7 +243,7 @@ public abstract class Container
 		grid.horizontalSpan = 2;
 		grid.horizontalIndent = 0;
 		Composite comp = new Composite(getComposite(),SWT.NONE);
-    comp.setBackground(Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
 		comp.setLayoutData(grid);
 
 		GridLayout layout = new GridLayout(2,false);
@@ -283,7 +283,7 @@ public abstract class Container
 		final GridData g = new GridData(GridData.FILL_HORIZONTAL | GridData.HORIZONTAL_ALIGN_END);
 		g.horizontalSpan = 2;
 		final Composite comp = new Composite(getComposite(),SWT.NONE);
-    comp.setBackground(Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
 		comp.setLayoutData(g);
 
 		final GridLayout gl = new GridLayout();
@@ -305,7 +305,7 @@ public abstract class Container
       final GridData g = new GridData(GridData.FILL_HORIZONTAL | GridData.HORIZONTAL_ALIGN_END);
       g.horizontalSpan = 2;
       final Composite comp = new Composite(getComposite(),SWT.NONE);
-    comp.setBackground(Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
       comp.setLayoutData(g);
 
       final GridLayout gl = new GridLayout();

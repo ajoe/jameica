@@ -48,8 +48,7 @@ public class ButtonArea implements Part
     // Expliziter Theme-Hintergrund: Ohne ihn zeigt das Composite
     // auf macOS die Systemfarbe (242) statt des Theme-Hintergrunds,
     // was als grauer Rand um die Buttons sichtbar wird.
-    comp.setBackground(Color.BACKGROUND.getSWTColor());
-    comp.setForeground(Color.FOREGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
     comp.setLayout(layout);
     comp.setLayoutData(new GridData(this.alignment));
     

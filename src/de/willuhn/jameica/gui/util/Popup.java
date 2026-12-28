@@ -145,7 +145,7 @@ public class Popup
   
     Button ok = new Button(this.shell,SWT.BORDER);
     ok.setLayoutData(new GridData(GridData.END));
-    if (this.bg != null) ok.setBackground(this.bg);
+    if (this.bg != null) ok.setBackground(this.bg); else ThemeManager.applyThemeColor(ok);
     ok.setText("  OK  ");
     ok.addSelectionListener(new SelectionAdapter() {
       public void widgetSelected(SelectionEvent e)

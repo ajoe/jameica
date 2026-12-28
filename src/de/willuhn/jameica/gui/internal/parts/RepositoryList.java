@@ -72,7 +72,7 @@ public class RepositoryList extends TablePart
           if (u == null)
             return;
           
-          item.setForeground(u.enabled ? Color.FOREGROUND.getSWTColor() : Color.COMMENT.getSWTColor());
+          item.setForeground(u.enabled ? de.willuhn.jameica.gui.util.ThemeManager.themeForeground() : Color.COMMENT.getSWTColor());
         }
         catch (Exception e)
         {

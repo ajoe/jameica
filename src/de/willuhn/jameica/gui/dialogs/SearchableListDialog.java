@@ -8,6 +8,7 @@
  *
  **********************************************************************/
 package de.willuhn.jameica.gui.dialogs;
+import de.willuhn.jameica.gui.util.ThemeManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -125,6 +126,7 @@ public class SearchableListDialog extends AbstractDialog
     final TablePart table = new TablePart(this.list,new MyAction());
 
     final Text search = new Text(container.getComposite(),SWT.SEARCH | SWT.ICON_SEARCH | SWT.CANCEL);
+    ThemeManager.applyThemeColor(search);
     search.setMessage(i18n.tr("Suche..."));
     search.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
     search.addModifyListener(new ModifyListener()

@@ -140,7 +140,7 @@ public class TextPart implements Part
     scroll();
     // Farbe wieder zuruecksetzen
     if (color != null)
-      stext.setForeground(Color.FOREGROUND.getSWTColor());
+      stext.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
   }
 
   /**

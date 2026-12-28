@@ -60,6 +60,7 @@ public class DayRendererImpl implements DayRenderer
   private Label day                = null; // Label mit dem Tag des Monats
   private ScrolledComposite scroll = null; // Der Scroll-Container
   private Composite content        = null; // Das Composite fuer die Termine
+  private Color cellColor          = null; // Hintergrundfarbe der aktuellen Zelle
   
   
   /**
@@ -86,6 +87,7 @@ public class DayRendererImpl implements DayRenderer
     this.day.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
 
     this.scroll = new ScrolledComposite(this.comp,SWT.V_SCROLL);
+    this.scroll.setBackground(this.getBackground());
     this.scroll.setLayoutData(new GridData(GridData.FILL_BOTH));
     this.scroll.setLayout(new GridLayout(1,false));
     this.scroll.addListener(SWT.Resize, new Listener() {
@@ -125,7 +127,7 @@ public class DayRendererImpl implements DayRenderer
       Calendar cal = Calendar.getInstance();
       cal.setTime(date);
       this.day.setText(Integer.toString(cal.get(Calendar.DAY_OF_MONTH)) + " ");
-      this.day.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+      this.day.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
       //
       ////////////////////////////////////////////////////////////////////////////
       
@@ -135,12 +137,14 @@ public class DayRendererImpl implements DayRenderer
       final Color color = (status == Status.CURRENT || weekday == Calendar.SATURDAY || weekday == Calendar.SUNDAY) ? this.getHighlightBackground() : this.getBackground();
 
       // Und uebernehmen
+      this.cellColor = color;
       this.comp.setBackground(color);
+      this.scroll.setBackground(color);
       this.content.setBackground(color);
       
       // Die Farbe vom Day-Label machen wir einen Tick dunkler
       RGB rgb = color.getRGB();
-      this.day.setBackground(getColor(new RGB(rgb.red - 15,rgb.green - 15, rgb.blue - 15)));
+      this.day.setBackground(color);
       //
       ////////////////////////////////////////////////////////////////////////////
 
@@ -184,12 +188,13 @@ public class DayRendererImpl implements DayRenderer
     // Tag entfernen
     this.day.setText("");
 
-    // Hintergrund grau
-    Color bg = de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor();
+    // Hintergrund im aktuellen Theme
+    Color bg = this.getBackground();
+    this.cellColor = bg;
     this.comp.setBackground(bg);
     this.content.setBackground(bg);
     this.day.setBackground(bg);
-    this.day.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+    this.day.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
   }
 
   /**
@@ -243,6 +248,8 @@ public class DayRendererImpl implements DayRenderer
     }
     
     label.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
+    if (this.cellColor != null)
+      label.setBackground(this.cellColor);
     label.addMouseListener(createListener(a));
 
     // Farbe des Textes
@@ -250,7 +257,7 @@ public class DayRendererImpl implements DayRenderer
     if (fg != null)
       label.setForeground(getColor(adjustForTheme(fg)));
     else
-      label.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+      label.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
 
     // Name und Beschreibung
     String name = a.getName();
@@ -271,6 +278,8 @@ public class DayRendererImpl implements DayRenderer
     Label label = new Label(this.content,SWT.LEFT | SWT.WRAP);
     label.setFont(Font.SMALL.getSWTFont());
     label.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
+    if (this.cellColor != null)
+      label.setBackground(this.cellColor);
     label.addMouseListener(createListener(a));
 
     // Farbe des Textes.
@@ -278,7 +287,7 @@ public class DayRendererImpl implements DayRenderer
     if (fg != null)
       label.setForeground(getColor(adjustForTheme(fg)));
     else
-      label.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
+      label.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
 
     // Name und Beschreibung
     String name = a.getName();
@@ -295,9 +304,11 @@ public class DayRendererImpl implements DayRenderer
    */
   protected Color getBackground()
   {
-    // Theme-bewusste Hintergrundfarbe (SWT-Systemfarben sind auf
-    // macOS nach einem Theme-Wechsel zur Laufzeit stale).
-    return de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor();
+    // Explizite Theme-Farbe statt Color.BACKGROUND-Cache: Beim
+    // Paint kurz nach einem Theme-Wechsel kann der Cache noch
+    // veraltet (dunkel) sein.
+    return getColor(ThemeManager.isDarkMode()
+        ? new RGB(45, 45, 45) : new RGB(255, 255, 255));
   }
 
   /**
@@ -319,7 +330,9 @@ public class DayRendererImpl implements DayRenderer
     // Wenn es eine eher hellere Farbe, machen wir die Highlight-Farbe etwas dunkler
     // Wenn es eine dunklere Farbe ist, dann etwas heller
     // Bei dunklen Themes sieht staerkere Aufhellung besser aus
-    final int offset = (avg > 127) ? -15 : 40;
+    // Nur ein sehr dezenter Unterschied zum normalen Hintergrund,
+    // damit keine sichtbare Graustufe entsteht.
+    final int offset = (avg > 127) ? -8 : 12;
     
     return this.getColor(new RGB(r + offset,g + offset,b + offset));
   }

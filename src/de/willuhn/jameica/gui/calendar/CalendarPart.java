@@ -122,6 +122,7 @@ public class CalendarPart implements Part
     ////////////////////////////////////////////////////////////////////////////
     // Haupt-Layout
     Composite comp = new Composite(parent,SWT.NONE);
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(comp);
     comp.setLayoutData(new GridData(GridData.FILL_BOTH));
     GridLayout gl = SWTUtil.createGrid(7,true);
     gl.horizontalSpacing = gl.verticalSpacing = 1;
@@ -139,8 +140,7 @@ public class CalendarPart implements Part
     GridData gd = new GridData(GridData.FILL_HORIZONTAL);
     gd.horizontalSpan = 3;
     this.text.setLayoutData(gd);
-    this.text.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
-    this.text.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+    de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(this.text);
     this.text.setToolTipText(Application.getI18n().tr("Klicken Sie hier, um zum aktuellen Monat zurückzukehren."));
     this.text.addMouseListener(new MouseAdapter() {
       public void mouseUp(MouseEvent e)
@@ -170,8 +170,7 @@ public class CalendarPart implements Part
       final CLabel label = new CLabel(comp, SWT.CENTER | SWT.SHADOW_OUT);
       label.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
       label.setText(day);
-      label.setForeground(de.willuhn.jameica.gui.util.Color.FOREGROUND.getSWTColor());
-      label.setBackground(de.willuhn.jameica.gui.util.Color.BACKGROUND.getSWTColor());
+      de.willuhn.jameica.gui.util.ThemeManager.applyThemeColor(label);
     }
 
     // Feld mit den Tagen des Monats

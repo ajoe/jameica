@@ -9,6 +9,7 @@
  **********************************************************************/
 
 package de.willuhn.jameica.system;
+import de.willuhn.jameica.gui.util.ThemeManager;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -224,11 +225,12 @@ public class ApplicationCallbackSWT extends AbstractApplicationCallback
 
 		Text trace = new Text(s,SWT.BORDER | SWT.MULTI);
 		trace.setEditable(false);
-		trace.setBackground(d.getSystemColor(SWT.COLOR_WHITE));
+		ThemeManager.applyThemeColor(trace);
 		trace.setText(w.toString());
     trace.setLayoutData(new GridData(GridData.FILL_BOTH));
 
 		Button b = new Button(s,SWT.BORDER);
+		ThemeManager.applyThemeColor(b);
 		b.setLayoutData(new GridData(GridData.HORIZONTAL_ALIGN_END));
 		b.setText("    OK    ");
 		b.addSelectionListener(new SelectionAdapter()

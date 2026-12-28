@@ -73,7 +73,7 @@ public class BackupVersionsList extends TablePart
         else if (p.notInstalled)
           item.setForeground(Color.COMMENT.getSWTColor());
         else
-          item.setForeground(Color.FOREGROUND.getSWTColor());
+          item.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
       }
     });
     

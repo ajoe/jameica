@@ -98,7 +98,7 @@ public class CertificateList extends TablePart
           if (Application.getSSLFactory().getSystemCertificate().equals(o.cert))
             item.setForeground(Color.COMMENT.getSWTColor());
           else
-            item.setForeground(Color.FOREGROUND.getSWTColor());
+            item.setForeground(de.willuhn.jameica.gui.util.ThemeManager.themeForeground());
         }
         catch (Exception e)
         {
